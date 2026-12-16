@@ -1,0 +1,324 @@
+/* Scoped to the chat widget. Colours follow the site's neutral palette. */
+.launcher {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #111111;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  z-index: 90;
+  width: min(380px, calc(100vw - 32px));
+  height: min(600px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  font-family: var(--font-chat-hind), "Lato", Arial, sans-serif;
+  color: #111111;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #111111;
+  color: #ffffff;
+}
+
+.headerTitle {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghostButton {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f7f7f7;
+}
+
+.bubble {
+  max-width: 88%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.userBubble {
+  align-self: flex-end;
+  background: #111111;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.assistantBubble {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-bottom-left-radius: 4px;
+}
+
+.errorBubble {
+  align-self: center;
+  background: #fff1f0;
+  color: #b42318;
+  border: 1px solid #fecdca;
+  font-size: 13px;
+}
+
+.handoffNote {
+  align-self: center;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.typing {
+  align-self: flex-start;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.productGrid {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.productCard {
+  flex: 0 0 180px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.productImage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+.productBody {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.productName {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.productMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.inStock {
+  color: #15803d;
+}
+
+.outOfStock {
+  color: #b42318;
+}
+
+.productActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.linkButton,
+.primaryButton,
+.secondaryButton {
+  font-size: 12px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.linkButton,
+.secondaryButton {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #d1d5db;
+}
+
+.primaryButton {
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.orderCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.orderTitle {
+  font-weight: 700;
+}
+
+.orderLines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orderLines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.totals {
+  border-top: 1px dashed #d1d5db;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.grandTotal {
+  font-weight: 700;
+}
+
+.muted {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111111;
+}
+
+.input:focus {
+  outline: 2px solid #111111;
+  outline-offset: -1px;
+}
+
+.sendButton {
+  background: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    bottom: 84px;
+    height: calc(100vh - 100px);
+  }
+  .launcher {
+    right: 12px;
+  }
+}
+
+.msgGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
