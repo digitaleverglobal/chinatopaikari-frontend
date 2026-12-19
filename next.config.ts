@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://api.barakahmart.net";
+  process.env.NEXT_PUBLIC_API_URL || "https://api.chinatopaikari.com";
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -47,8 +47,9 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
       },
       {
+        // Backend uploads now come back as absolute URLs (PUBLIC_API_URL).
         protocol: "https",
-        hostname: "api.barakahmart.net/",
+        hostname: "api.chinatopaikari.com",
         pathname: "/images/**",
       },
 
